@@ -22,21 +22,25 @@ after `fun`.
 So `fun x => x^3 + 7` defines the function that takes input `x` and outputs `x^3 + 7` in Lean.
 
 Watch out! Some of these lemmas have names with a dot and starting with a capital letter
-like `Continuous.add` (these ones prove continuity of a combination of functions)
+like `Continuous.fun_add` (these ones prove continuity of a combination of functions)
 and some have an underscore and start with a lowercase letter like `continuous_const`
-(these ones state that some specific function is continuous). "
+(these ones state that some specific function is continuous).
+
+The `fun_` in a name like `Continuous.fun_add` just means the lemma is written in terms of
+`fun x => f x + g x`, that is, with the variable spelled out, which is exactly the shape
+of the goals you will meet here. "
 
 open Polynomial
 
 Statement : Continuous (fun (x : ℝ) => 5 * x ^ 2 + x + 6) := by
-  Hint (hidden := true) "Start with `apply Continuous.add`, you will notice
-  that the goal has split into two goals. Try `apply Continuous.add` again and
+  Hint (hidden := true) "Start with `apply Continuous.fun_add`, you will notice
+  that the goal has split into two goals. Try `apply Continuous.fun_add` again and
   see what happens. "
-  apply Continuous.add
-  apply Continuous.add
-  apply Continuous.mul
+  apply Continuous.fun_add
+  apply Continuous.fun_add
+  apply Continuous.fun_mul
   apply continuous_const
-  apply Continuous.pow
+  apply Continuous.fun_pow
   apply continuous_id
   apply continuous_id
   apply continuous_const
@@ -64,13 +68,13 @@ TacticDoc apply
 NewTactic apply
 
 /-- Adding two continuous functions is continuous.-/
-TheoremDoc Continuous.add as "Continuous.add" in "Topology"
+TheoremDoc Continuous.fun_add as "Continuous.fun_add" in "Topology"
 
 /-- Multiplying two continuous functions is continuous. -/
-TheoremDoc Continuous.mul as "Continuous.mul" in "Topology"
+TheoremDoc Continuous.fun_mul as "Continuous.fun_mul" in "Topology"
 
 /-- The power of a continuous function is continuous.-/
-TheoremDoc Continuous.pow as "Continuous.pow" in "Topology"
+TheoremDoc Continuous.fun_pow as "Continuous.fun_pow" in "Topology"
 
 /-- A constant function is continuous -/
 TheoremDoc continuous_const as "continuous_const" in "Topology"
@@ -79,4 +83,4 @@ TheoremDoc continuous_const as "continuous_const" in "Topology"
 TheoremDoc continuous_id as "continuous_id" in "Topology"
 
 
-NewTheorem Continuous.add Continuous.mul Continuous.pow continuous_const continuous_id
+NewTheorem Continuous.fun_add Continuous.fun_mul Continuous.fun_pow continuous_const continuous_id

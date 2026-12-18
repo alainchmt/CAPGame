@@ -1,6 +1,6 @@
 import Game.Metadata
 import Mathlib.Algebra.Group.Basic
-import Mathlib.Data.Bracket
+import Mathlib.Algebra.Notation.Bracket
 
 
 World "Intermediate"

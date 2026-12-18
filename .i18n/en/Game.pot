@@ -1,39 +1,338 @@
 msgid ""
-msgstr "Project-Id-Version: Game v4.23.0\n"
+msgstr "Project-Id-Version: Game v4.37.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-30\n"
+"POT-Creation-Date: 2026-12-18\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
 "Language: en\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-Basepath: ../..\n"
+"X-Poedit-SearchPath-0: ."
 
-#: Game.Levels.Intermediate.L04_Four
-msgid "Cancelling an element with its own inverse."
+#. §0: `rewrite [add_comm x y]`
+#. §1: `rfl`
+#: Game/Levels/Intro/L01_First.lean:126
+msgid " Start by typing §0.\n"
+"That is the first step of the proof. After typing it, you should see the goal (at the bottom)\n"
+"change so the sides of the equation look closer to each other.\n"
+"The next two steps of the proof go on the next lines, and are similar to the first, can you work\n"
+"them out?\n"
+"To finish the proof, you may want to use §1.\n"
+""
 msgstr ""
 
-#: Game.Levels.Intro.L01_First
-#: Game.Levels.Intro.L02_Two
-#: Game.Levels.Intro.L03_Three
-#: Game.Levels.Intro.L04_Four
-#: Game.Levels.Intro.L04_Four
-#: Game.Levels.Intro.L04_Four
-#: Game.Levels.Intro.L04_Four
-#: Game.Levels.Intro.L04_Four
-msgid ""
+#: Game.lean:7
+msgid "# CAP GAME\n"
+"Learn to use computers to formalize proofs!\n"
+"\n"
+"# What is this game?\n"
+"\n"
+"In this game, you will learn the basics of how a program called a *proof assistant* works and use\n"
+"it to formalize some mathematical results.\n"
+"What does this mean? Instead of writing down proofs in English or any other human language we will\n"
+"explain the steps of the proof to the proof assistant using a precise language, similar to a\n"
+"programming language in some aspects.\n"
+"The advantage of doing this is that the computer can then keep track of the proof for us, and tell\n"
+"us if we make any steps that aren't logically valid, computers are very good at understanding logic\n"
+"after all!\n"
+"Other than needing to use specific commands to explain the proof steps, we can work on proofs like\n"
+"usual, using definitions and already established facts to show new results.\n"
+"The proof assistant will completely keep track of what facts we know so far, and show us what else\n"
+"needs to be shown to finish the current proof. Importantly, it won't let us show something that\n"
+"doesn't logically follow from what we have proved so far.\n"
+"\n"
+"This is a very literal sort of computer assisted proof, we are using a computer to step through and\n"
+"understand individual steps in a proof.\n"
+"Later we will see how the assistant can do more than just follow our instructions, it can also\n"
+"search for us and find useful facts we might want to use. Lean can even complete some moderately\n"
+"difficult or tricky proofs on its own, using proof methods based on pre-defined rules.\n"
+"This saves us time thinking about details in some situations, without losing any confidence in the\n"
+"correctness of the result, and in some cases we can even learn from the proofs Lean finds!\n"
+"\n"
+"\n"
+"To get started click on the first world, the circle labeled Intro, on the right.\n"
+"You can use this menu to navigate as you try more of the problems.\n"
+"Have fun!\n"
+"\n"
+"If you experience any technical issues with the game please let us know on the canvas page."
 msgstr ""
 
-#: Game.Levels.Intro.L03_Three
-msgid "The Double Negation Theorem."
+#. §0: `exact`
+#. §1: `n`
+#. §2: ```
+#. Objects:
+#. n : ℕ
+#. Assumptions:
+#. h : 3 ∣ n
+#. Goal:
+#. 3 ∣ n
+#. ```
+#. §3: `exact h`
+#. §4: `∧`
+#. §5: `∨`
+#. §6: `Q ∧ P ∧ Q`
+#. §7: `Q ∧ (P ∧ Q)`
+#: Game/Levels/Intro/L04_Four.lean:8
+msgid "## Exact\n"
+"\n"
+"Sometimes after rewriting the hypotheses and goal enough, we reach a point where the goal is\n"
+"exactly the same as one of the hypotheses.\n"
+"In this case, we want to tell Lean that we are finished, one of our hypotheses now matches\n"
+"the conclusion we needed to get to.\n"
+"\n"
+"The tactic to do this is called §0, and to use it we just need to supply the name of\n"
+"the hypothesis we want to use.\n"
+"\n"
+"For example, if we were trying to prove that 3 divides some natural number §1 and we\n"
+"ended up with the goal state:\n"
+"§2\n"
+"then §3 would complete the proof.\n"
+"\n"
+"\n"
+"We note that binary logical connectives like §4 and §5 associate to the right, so\n"
+"§6 means §7."
 msgstr ""
 
-#: GameServer.RpcHandlers
-msgid "intermediate goal solved! 🎉"
+#. §0: `⊢ X`
+#. §1: `exact x`
+#. §2: `x`
+#. §3: `X`
+#. §4: $P$
+#. §5: $Q$
+#. §6: $R$
+#. §7: ```
+#. Objects and Assumptions
+#. p : P,
+#. h : P → Q,
+#. j : Q → R
+#. Goal:
+#. R
+#. ```
+#. §8: `R`
+#. §9: `exact`
+#. §10: `exact j(h(p)),`
+#. §11: $j(h(p))$
+#. §12: $R$
+#. §13: $R$
+#. §14: $R$
+#: Game/Levels/Intro/L04_Four.lean:65
+msgid "## Summary\n"
+"\n"
+"If the goal is §0 then §1 will close the goal if\n"
+"and only if §2 is a term of type §3.\n"
+"\n"
+"## Details\n"
+"\n"
+"Say §4, §5 and §6 are types (i.e., what a mathematician\n"
+"might think of as either sets or propositions),\n"
+"and the local context looks like this:\n"
+"\n"
+"§7\n"
+"\n"
+"If you can spot how to make a term of type §8, then you\n"
+"can just make it and say you're done using the §9 tactic\n"
+"together with the formula you have spotted. For example, the\n"
+"above goal could be solved with\n"
+"\n"
+"§10\n"
+"\n"
+"because §11 is easily checked to be a term of type §12\n"
+"(i.e., an element of the set §13, or a proof of the proposition §14)."
 msgstr ""
 
-#. §0: `intro h1`
-#: Game.Levels.Intermediate.L01_First
-msgid "Try something like §0 and go from there."
+#. §0: `h : P → Q`
+#. §1: `⊢ Q`
+#. §2: `apply h`
+#. §3: `⊢ P`
+#. §4: `h : P → Q`
+#. §5: `⊢ Q`
+#. §6: `apply h`
+#. §7: `⊢ P`
+#. §8: `Q`
+#. §9: `h`
+#. §10: `P`
+#. §11: `Q`
+#. §12: `P`
+#. §13: $Q$
+#. §14: $h:P \\to Q$
+#. §15: $P$
+#. §16: $Q$
+#. §17: $h$
+#. §18: $P \\implies Q$
+#. §19: $P$
+#: Game/Levels/Intermediate/L02_Two.lean:49
+msgid "## Summary\n"
+"\n"
+"If §0 is a hypothesis and the goal is §1, then\n"
+"§2 changes the goal to §3.\n"
+"\n"
+"## Details\n"
+"\n"
+"If you have a function §4 and your goal is §5\n"
+"then §6 changes the goal to §7. The logic is\n"
+"simple: if you are trying to create a term of type §8,\n"
+"but §9 is a function that turns terms of type §10 into\n"
+"terms of type §11, then it will suffice to construct a\n"
+"term of type §12. A mathematician might say: 'We need\n"
+"to construct an element of §13, but we have a function §14\n"
+"so it suffices to construct an element of §15'. Or alternatively\n"
+"'we need to prove §16, but we have a proof §17 that §18\n"
+"so it suffices to prove §19'."
+msgstr ""
+
+#. §0: `h`
+#. §1: `X = Y`
+#. §2: `rewrite [h]`
+#. §3: `X`
+#. §4: `Y`
+#. §5: `rw`
+#. §6: `rewrite`
+#. §7: `rw [← h]`
+#. §8: `←`
+#. §9: `\\l`
+#. §10: `Y`
+#. §11: `X`
+#. §12: `rw [h] at h2`
+#. §13: `X`
+#. §14: `Y`
+#. §15: `h2`
+#. §16: `rw`
+#. §17: `h : A = B`
+#. §18: `A = B`
+#. §19: `A`
+#. §20: `rw [h]`
+#. §21: `B`
+#. §22: `h : A ↔ B`
+#. §23: `h`
+#. §24: `A = B`
+#. §25: `A ↔ B`
+#. §26: `h`
+#. §27: `rw`
+#. §28: `rw (P = Q)`
+#. §29: `P = Q`
+#. §30: `h : P = Q`
+#. §31: `rw [h]`
+#. §32: `h : A = B`
+#. §33: `B`
+#. §34: `A`
+#. §35: `rw [← h]`
+#. §36: `\\l`
+#. §37: ```
+#. Objects:
+#. A B C : Set X
+#. Assumptions:
+#. h : A = B ∪ C
+#. Goal:
+#.   A ∪ B = B ∪ C
+#. ```
+#. §38: `rw [h]`
+#. §39: ` ⊢ B ∪ C ∪ B = B ∪ C`
+#. §40: `rw`
+#. §41: ```
+#. Objects:
+#. A B C D : Set X
+#. Assumptions:
+#. h1 : A = B ∩ C
+#. h2 : B ∪ A = D
+#. Goal:
+#.   D = B
+#. ```
+#. §42: `rw [h1] at h2`
+#. §43: `h2`
+#. §44: `h2 : B ∪ B ∩ C = D`
+#: Game/Levels/Intro/L01_First.lean:142
+msgid "## Summary\n"
+"\n"
+"If §0 is a proof of §1, then §2 will change\n"
+"all §3s in the goal to §4s.\n"
+"\n"
+"As this is such a common proof step we also have a short name, §5 instead of §6 for this\n"
+"step, to save us from too much typing.\n"
+"\n"
+"Variants: §7 (type §8 using §9 for left) changes\n"
+"§10 to §11 and\n"
+"§12 changes §13 to §14 in hypothesis §15 instead\n"
+"of the goal.\n"
+"\n"
+"## Details\n"
+"\n"
+"The §16 tactic is a way to do 'substituting in'.\n"
+"\n"
+"If §17 is in your local context (i.e., a proof of §18)\n"
+"and if your goal contains one or more §19s, then §20\n"
+"will change them all to §21's. This will also work if you have a proof of an if-and-only-if statement §22.\n"
+"\n"
+"Important note: if §23 is not a proof of the form §24\n"
+"or §25 (for example if §26 is a function, an implication,\n"
+"or perhaps even a proposition itself rather than its proof),\n"
+"then §27 is not the tactic you want to use. For example,\n"
+"§28 is never correct: §29 is the true-false\n"
+"statement itself, not the proof.\n"
+"If §30 is its proof, then §31 will work.\n"
+"\n"
+"Pro tip 1: If §32 and you want to change\n"
+"§33s to §34s instead, try §35 (get the arrow with §36,\n"
+"note that this is a small letter L, not a number 1).\n"
+"\n"
+"### Example:\n"
+"If it looks like this in the bottom box:\n"
+"§37\n"
+"\n"
+"then\n"
+"\n"
+"§38\n"
+"\n"
+"will change the goal into §39.\n"
+"\n"
+"### Example:\n"
+"You can use §40 to change a hypothesis as well.\n"
+"For example, if your local context looks like this:\n"
+"§41\n"
+"then §42 will turn §43 into §44 (remember operator precedence)."
+msgstr ""
+
+#. §0: `simp`
+#. §1: `simp`
+#. §2: `add_assoc`
+#. §3: `add_comm`
+#. §4: `mul_assoc`
+#. §5: `mul_comm`
+#. §6: `simp`
+#. §7: `simp`
+#. §8: `h`
+#. §9: `simp[h]`
+#. §10: `simp`
+#. §11: `h1`
+#. §12: `h2`
+#. §13: `hn`
+#. §14: `simp[h1, h2, ..., hn]`
+#. §15: ```
+#. ⊢ a + b + c + d + e = a + (b + (c + d) + e)
+#. ```
+#. §16: `simp`
+#. §17: `simp[add_assoc]`
+#: Game/Levels/Intermediate/L04_Four.lean:71
+msgid "## Summary\n"
+"\n"
+"The §0 tactic is a high-level tactic which tries\n"
+"to prove equalities using facts in its database.\n"
+"\n"
+"## Details\n"
+"\n"
+"The §1 tactic does basic automation.\n"
+"For example, some proofs involve a tedious number of rewrites of §2 and §3,\n"
+"the same is true of §4 and §5 in the case of multiplication.\n"
+"We can use §6 to do this automatically.\n"
+"To tell §7 to use some lemma §8 when simplifying, write §9. More generally,\n"
+"for §10 to include additional lemmas §11, §12, ..., §13 when simplifying, write\n"
+"§14.\n"
+"\n"
+"### Example:\n"
+"If our goal is this:\n"
+"§15\n"
+"\n"
+"we can solve this with §16 using §17."
 msgstr ""
 
 #. §0: `intro p`
@@ -70,7 +369,7 @@ msgstr ""
 #. §26: $P$
 #. §27: `⊢ Q`
 #. §28: `p : P`
-#: Game.Levels.Intermediate.L01_First
+#: Game/Levels/Intermediate/L01_First.lean:19
 msgid "## Summary:\n"
 "\n"
 "§0 will turn a goal §1 into a hypothesis §2\n"
@@ -98,178 +397,6 @@ msgid "## Summary:\n"
 "'let §24 be a proof of §25', or more informally 'let's assume that\n"
 "§26 is true'. The goal changes to §27 and the hypothesis §28\n"
 "appears in the local context."
-msgstr ""
-
-#: Game.Levels.Intermediate.L02_Two
-msgid "A constant function is continuous"
-msgstr ""
-
-#. §0: `X`
-#. §1: `Set X`
-#. §2: `U`
-#. §3: `f`
-#. §4: `f ⁻¹' U`
-#: Game.Levels.Intermediate.L06_Six
-msgid "In this problem you will look at proving that the composition of two continuous maps is\n"
-"continuous\n"
-"\n"
-"Some things you should know:\n"
-"- A subset of a space §0 is an element of the type §1 in Lean\n"
-"- The notation for the preimage of a set §2 along a map §3 is §4\n"
-"\n"
-"You will need to use the tactics intro, rewrite, and apply for this problem!\n"
-"And some new lemmas that are in the sidebar for you."
-msgstr ""
-
-#. §0: `apply Continuous.add`
-#. §1: `apply Continuous.add`
-#: Game.Levels.Intermediate.L02_Two
-msgid "Start with §0, you will notice\n"
-"that the goal has split into two goals. Try §1 again and\n"
-"see what happens. "
-msgstr ""
-
-#. §0: `rewrite [add_comm x y]`
-#. §1: `rfl`
-#: Game.Levels.Intro.L01_First
-msgid " Start by typing §0.\n"
-"That is the first step of the proof. After typing it, you should see the goal (at the bottom)\n"
-"change so the sides of the equation look closer to each other.\n"
-"The next two steps of the proof go on the next lines, and are similar to the first, can you work\n"
-"them out?\n"
-"To finish the proof, you may want to use §1.\n"
-""
-msgstr ""
-
-#: GameServer.RpcHandlers
-msgid "level completed with warnings… 🎭"
-msgstr ""
-
-#. §0: `intro`
-#. §1: `intro`
-#: Game.Levels.Intermediate.L01_First
-msgid "In this level we introduce the tactic §0. You will need it to get started.\n"
-"  Please click on the §1 tactic in the right sidebar to read an explanation."
-msgstr ""
-
-#. §0: `(p ↔ p) ↔ True`
-#. §1: `=`
-#. §2: `↔`
-#: Game.Levels.Intro.L03_Three
-#: Game.Levels.Intro.L03_Three
-msgid "Says that §0. Here the symbol §1\n"
-"  means the same as §2."
-msgstr ""
-
-#: Game.Levels.Intermediate
-msgid "Ready for the next World?"
-msgstr ""
-
-#: Game.Levels.Intro.L04_Four
-msgid "∧ is associative"
-msgstr ""
-
-#. §0: `constructor`
-#. §1: `use`
-#: Game.Levels.Intermediate.L03_Three
-msgid "In this problem you will see how to prove a statement involving the existential\n"
-"quantifier and some inequalities. In the right sidebar you will find some useful\n"
-"tactics like §0 and §1, together with some new lemmas."
-msgstr ""
-
-#: Game.Levels.Intro.L01_First
-msgid "The commutativity of addition."
-msgstr ""
-
-#: Game
-msgid "# CAP GAME\n"
-"Learn to use computers to formalize proofs!\n"
-"\n"
-"# What is this game?\n"
-"\n"
-"In this game, you will learn the basics of how a program called a *proof assistant* works and use\n"
-"it to formalize some mathematical results.\n"
-"What does this mean? Instead of writing down proofs in English or any other human language we will\n"
-"explain the steps of the proof to the proof assistant using a precise language, similar to a\n"
-"programming language in some aspects.\n"
-"The advantage of doing this is that the computer can then keep track of the proof for us, and tell\n"
-"us if we make any steps that aren't logically valid, computers are very good at understanding logic\n"
-"after all!\n"
-"Other than needing to use specific commands to explain the proof steps, we can work on proofs like\n"
-"usual, using definitions and already established facts to show new results.\n"
-"The proof assistant will completely keep track of what facts we know so far, and show us what else\n"
-"needs to be shown to finish the current proof. Importantly, it won't let us show something that\n"
-"doesn't logically follow from what we have proved so far.\n"
-"\n"
-"This is a very literal sort of computer assisted proof, we are using a computer to step through and\n"
-"understand individual steps in a proof.\n"
-"Later we will see how the assistant can do more than just follow our instructions, it can also\n"
-"search for us and find useful facts we might want to use. Lean can even complete some moderately\n"
-"difficult or tricky proofs on its own, using proof methods based on pre-defined rules.\n"
-"This saves us time thinking about details in some situations, without losing any confidence in the\n"
-"correctness of the result, and in some cases we can even learn from the proofs Lean finds!\n"
-"\n"
-"\n"
-"To get started click on the first world, the circle labeled Intro, on the right.\n"
-"You can use this menu to navigate as you try more of the problems.\n"
-"Have fun!\n"
-"\n"
-"If you experience any technical issues with the game please let us know on the canvas page."
-msgstr ""
-
-#. §0: `⊢ X`
-#. §1: `exact x`
-#. §2: `x`
-#. §3: `X`
-#. §4: $P$
-#. §5: $Q$
-#. §6: $R$
-#. §7: ```
-#. Objects and Assumptions
-#. p : P,
-#. h : P → Q,
-#. j : Q → R
-#. Goal:
-#. R
-#. ```
-#. §8: `R`
-#. §9: `exact`
-#. §10: `exact j(h(p)),`
-#. §11: $j(h(p))$
-#. §12: $R$
-#. §13: $R$
-#. §14: $R$
-#: Game.Levels.Intro.L04_Four
-msgid "## Summary\n"
-"\n"
-"If the goal is §0 then §1 will close the goal if\n"
-"and only if §2 is a term of type §3.\n"
-"\n"
-"## Details\n"
-"\n"
-"Say §4, §5 and §6 are types (i.e., what a mathematician\n"
-"might think of as either sets or propositions),\n"
-"and the local context looks like this:\n"
-"\n"
-"§7\n"
-"\n"
-"If you can spot how to make a term of type §8, then you\n"
-"can just make it and say you're done using the §9 tactic\n"
-"together with the formula you have spotted. For example, the\n"
-"above goal could be solved with\n"
-"\n"
-"§10\n"
-"\n"
-"because §11 is easily checked to be a term of type §12\n"
-"(i.e., an element of the set §13, or a proof of the proposition §14)."
-msgstr ""
-
-#: Game.Levels.Intermediate.L02_Two
-msgid "The power of a continuous function is continuous."
-msgstr ""
-
-#: Game.Levels.Intro.L04_Four
-msgid "∧ is commutative"
 msgstr ""
 
 #. §0: `</>`
@@ -324,7 +451,7 @@ msgstr ""
 #. §42: `rfl`
 #. §43: `x + y + z`
 #. §44: `(x + y) + z`
-#: Game.Levels.Intro.L01_First
+#: Game/Levels/Intro/L01_First.lean:11
 msgid "## The setup\n"
 "We note that the following description applies to the Desktop version of this website.\n"
 "If you are using a mobile device, the layout may be different.\n"
@@ -418,145 +545,27 @@ msgid "## The setup\n"
 "automation tools that can solve certain goals in one go."
 msgstr ""
 
-#: Game.Levels.Intermediate
-msgid "Intermediate"
-msgstr ""
-
-#: Game
-msgid "Game Template"
-msgstr ""
-
-#: GameServer.RpcHandlers
-msgid "level completed! 🎉"
-msgstr ""
-
-#: Game.Levels.Intermediate.L02_Two
-msgid "The identity function is continuous"
-msgstr ""
-
-#: Game
-msgid "The CAP Game, was created as material for the course computer assisted proofs at the Vrije Universiteit Amsterdam.\n"
-"The original version can be found here https://alexjbest.github.io/CAP-game/.\n"
-"Based on templates from Imperial College London and Universitat Autònoma de Barcelona.\n"
-"This version is adapted to Lean 4 using the Lean4 Game Engine."
-msgstr ""
-
-#: Game.Levels.Intermediate.L05_Five
-msgid "The group operation is associative."
-msgstr ""
-
-#: Game.Levels.Intermediate.L02_Two
-msgid "Adding two continuous functions is continuous."
-msgstr ""
-
-#: Game.Levels.Intro
-msgid "Intro"
-msgstr ""
-
-#: Game.Levels.Intermediate.L02_Two
-msgid "Multiplying two continuous functions is continuous."
-msgstr ""
-
-#: Game.Levels.Intro.L02_Two
-msgid "Adding zero on the right."
-msgstr ""
-
-#. §0: `exact`
-#. §1: `n`
-#. §2: ```
-#. Objects:
-#. n : ℕ
-#. Assumptions:
-#. h : 3 ∣ n
-#. Goal:
-#. 3 ∣ n
-#. ```
-#. §3: `exact h`
-#. §4: `∧`
-#. §5: `∨`
-#. §6: `Q ∧ P ∧ Q`
-#. §7: `Q ∧ (P ∧ Q)`
-#: Game.Levels.Intro.L04_Four
-msgid "## Exact\n"
-"\n"
-"Sometimes after rewriting the hypotheses and goal enough, we reach a point where the goal is\n"
-"exactly the same as one of the hypotheses.\n"
-"In this case, we want to tell Lean that we are finished, one of our hypotheses now matches\n"
-"the conclusion we needed to get to.\n"
-"\n"
-"The tactic to do this is called §0, and to use it we just need to supply the name of\n"
-"the hypothesis we want to use.\n"
-"\n"
-"For example, if we were trying to prove that 3 divides some natural number §1 and we\n"
-"ended up with the goal state:\n"
-"§2\n"
-"then §3 would complete the proof.\n"
-"\n"
-"\n"
-"We note that binary logical connectives like §4 and §5 associate to the right, so\n"
-"§6 means §7."
-msgstr ""
-
-#. §0: `rewrite`
-#. §1: `P : Prop`
-#. §2: `n : ℕ`
-#. §3: ``` lemma or_comm : ∀ (P Q : Prop), P ∨ Q ↔ Q ∨ P ```
-#. §4: `⊢ x = 2 ∨ y = 1`
-#. §5: `rewrite [or_comm]`
-#. §6: `⊢ y = 1 ∨ x = 2`
-#. §7: `not_not`
-#. §8: `{a : Prop}`
-#. §9: `a`
-#. §10: `not_not`
-#. §11: `rewrite [not_not a]`
-#. §12: `rewrite [not_not]`
-#. §13: `a`
-#: Game.Levels.Intro.L03_Three
-msgid "So far we've worked with numbers in Lean and seen how we can substitute equalities\n"
-"of natural numbers using §0.\n"
-"In Lean, we don't just work with objects like numbers, but we can also manipulate and prove things\n"
-"that are far more abstract and deal with propositions themselves as objects we want to prove things about.\n"
-"\n"
-"In Lean, these are called *propositions* and denoted §1, exactly the same as how we had §2\n"
-"before.\n"
-"A proposition itself is a statement we might be trying to prove or disprove, but we can use the\n"
-"same tool we used so far, rewriting, to manipulate them.\n"
-"When dealing with concrete objects like numbers, we substitute equal numbers when proving.\n"
-"For propositions, we can substitute equivalent propositions, where propositions are equivalent\n"
-"if they are related by an 'if and only if'. For instance, one simple fact is that\n"
-"\n"
-"§3\n"
-"\n"
-"So if we wanted to show §4 we could §5 to change the goal to\n"
-"§6, which might then match one of our hypotheses better.\n"
-"\n"
-"Check out the right sidebar for some new lemmas that you can use to prove the statement below.\n"
-"If you click on the §7 lemma in the right sidebar, you will notice the curly (instead of round) brackets used in §8.\n"
-"This signals that §9 is a so-called implicit argument to §10, meaning that syntax like §11 is not correct,\n"
-"and instead §12 should be used (where the argument §13 is then inferred automatically)."
-msgstr ""
-
 #. §0: `rewrite`
 #. §1: `simp`
 #. §2: ```
-#. def commutator {G : Type*} [Group G]
+#. def commutator {G : Type} [Group G]
 #. (x y : G) : G := x⁻¹ * y⁻¹ * x * y
 #. ```
 #. §3: ```
-#. def conjugate {G : Type*} [group G]
+#. def conjugate {G : Type} [group G]
 #. (x y : G) : G := y⁻¹ * x * y
 #. ```
 #. §4: `[x ; y]`
 #. §5: `y ^ x`
 #. §6: ```
-#. lemma commutator_def {G : Type*} [Group G]
+#. lemma commutator_def {G : Type} [Group G]
 #. {x y : G} : [x ; y] = x⁻¹ * y⁻¹ * x * y := rfl
 #. ```
 #. §7: ```
-#. lemma conjugate_def {G : Type*} [Group G]
+#. lemma conjugate_def {G : Type} [Group G]
 #. {x y : G} : y ^ x = x⁻¹ * y * x := rfl
 #. ```
-#: Game.Levels.Intermediate.L04_Four
+#: Game/Levels/Intermediate/L04_Four.lean:9
 msgid "## The simplifier\n"
 "Up till now we have been using §0 to manually instruct Lean which steps to take, one at a time.\n"
 "This is a very useful tool, but after a while you will notice that there are some rewrites that\n"
@@ -584,227 +593,266 @@ msgid "## The simplifier\n"
 "§7"
 msgstr ""
 
-#: Game
+#. §0: `apply`
+#. §1: $x ^ 3 + 7$
+#. §2: $x$
+#. §3: `fun`
+#. §4: `fun`
+#. §5: `fun x => x^3 + 7`
+#. §6: `x`
+#. §7: `x^3 + 7`
+#. §8: `Continuous.fun_add`
+#. §9: `continuous_const`
+#. §10: `fun_`
+#. §11: `Continuous.fun_add`
+#. §12: `fun x => f x + g x`
+#: Game/Levels/Intermediate/L02_Two.lean:7
+msgid "## Using apply\n"
+"In this problem, you will show that a specific polynomial is continuous. You can do this using\n"
+"the basic facts in the right sidebar: that adding continuous functions is continuous,\n"
+"likewise multiplying continuous functions remains continuous, constant functions are continuous,\n"
+"and the identity function is continuous. The way these lemmas are stated is very general, they work\n"
+"for any continuous functions on arbitrary topological spaces, but by using §0 we can let Lean\n"
+"work out the details automatically.\n"
+"\n"
+"But, how do we talk about the functions themselves?\n"
+"The basic method to speak about an unnamed function in Lean makes use of lambda expressions.\n"
+"In mathematics we might just write §1 to describe a polynomial function, leaving it\n"
+"implicit that §2 is the variable.\n"
+"In Lean, we use the keyword §3 to describe a function by placing the name of the variable\n"
+"after §4.\n"
+"So §5 defines the function that takes input §6 and outputs §7 in Lean.\n"
+"\n"
+"Watch out! Some of these lemmas have names with a dot and starting with a capital letter\n"
+"like §8 (these ones prove continuity of a combination of functions)\n"
+"and some have an underscore and start with a lowercase letter like §9\n"
+"(these ones state that some specific function is continuous).\n"
+"\n"
+"The §10 in a name like §11 just means the lemma is written in terms of\n"
+"§12, that is, with the variable spelled out, which is exactly the shape\n"
+"of the goals you will meet here."
+msgstr ""
+
+#: Game/Levels/Intermediate/L02_Two.lean:79
+msgid "A constant function is continuous"
+msgstr ""
+
+#: Game/Levels/Intermediate/L03_Three.lean:42
+msgid "A natural number is smaller than its successor."
+msgstr ""
+
+#: Game/Levels/Intermediate/L02_Two.lean:70
+msgid "Adding two continuous functions is continuous."
+msgstr ""
+
+#: Game/Levels/Intro/L02_Two.lean:44
+msgid "Adding zero on the right."
+msgstr ""
+
+#: Game.lean:6
 msgid "CAP GAME"
 msgstr ""
 
-#: Game.Levels.Intermediate.L04_Four
-msgid "The statement echoing the definition of commutator."
+#: Game/Levels/Intermediate/L04_Four.lean:108
+msgid "Cancelling an element with its own inverse."
 msgstr ""
 
-#: Game.Levels.Intermediate.L04_Four
-msgid "The statement echoing the definition of conjugate."
+#: Game/Levels/Intermediate/L04_Four.lean:105
+msgid "Cancelling inverses on the right."
 msgstr ""
 
-#. §0: `simp`
-#. §1: `simp`
-#. §2: `add_assoc`
-#. §3: `add_comm`
-#. §4: `mul_assoc`
-#. §5: `mul_comm`
-#. §6: `simp`
-#. §7: `simp`
-#. §8: `h`
-#. §9: `simp[h]`
-#. §10: `simp`
-#. §11: `h1`
-#. §12: `h2`
-#. §13: `hn`
-#. §14: `simp[h1, h2, ..., hn]`
-#. §15: ```
-#. ⊢ a + b + c + d + e = a + (b + (c + d) + e)
-#. ```
-#. §16: `simp`
-#. §17: `simp[add_assoc]`
-#: Game.Levels.Intermediate.L04_Four
-msgid "## Summary\n"
-"\n"
-"The §0 tactic is a high-level tactic which tries\n"
-"to prove equalities using facts in its database.\n"
-"\n"
-"## Details\n"
-"\n"
-"The §1 tactic does basic automation.\n"
-"For example, some proofs involve a tedious number of rewrites of §2 and §3,\n"
-"the same is true of §4 and §5 in the case of multiplication.\n"
-"We can use §6 to do this automatically.\n"
-"To tell §7 to use some lemma §8 when simplifying, write §9. More generally,\n"
-"for §10 to include additional lemmas §11, §12, ..., §13 when simplifying, write\n"
-"§14.\n"
-"\n"
-"### Example:\n"
-"If our goal is this:\n"
-"§15\n"
-"\n"
-"we can solve this with §16 using §17."
+#: Game.lean:53
+msgid "Game Template"
 msgstr ""
 
-#. §0: `⊢ A = A`
-#: Game.Levels.Intro.L01_First
-msgid "This tactic proves goals of the form §0"
+#. §0: `intro`
+#. §1: `intro`
+#: Game/Levels/Intermediate/L01_First.lean:6
+msgid "In this level we introduce the tactic §0. You will need it to get started.\n"
+"  Please click on the §1 tactic in the right sidebar to read an explanation."
 msgstr ""
 
-#. §0: `h : P → Q`
-#. §1: `⊢ Q`
-#. §2: `apply h`
-#. §3: `⊢ P`
-#. §4: `h : P → Q`
-#. §5: `⊢ Q`
-#. §6: `apply h`
-#. §7: `⊢ P`
-#. §8: `Q`
-#. §9: `h`
-#. §10: `P`
-#. §11: `Q`
-#. §12: `P`
-#. §13: $Q$
-#. §14: $h:P \\to Q$
-#. §15: $P$
-#. §16: $Q$
-#. §17: $h$
-#. §18: $P \\implies Q$
-#. §19: $P$
-#: Game.Levels.Intermediate.L02_Two
-msgid "## Summary\n"
-"\n"
-"If §0 is a hypothesis and the goal is §1, then\n"
-"§2 changes the goal to §3.\n"
-"\n"
-"## Details\n"
-"\n"
-"If you have a function §4 and your goal is §5\n"
-"then §6 changes the goal to §7. The logic is\n"
-"simple: if you are trying to create a term of type §8,\n"
-"but §9 is a function that turns terms of type §10 into\n"
-"terms of type §11, then it will suffice to construct a\n"
-"term of type §12. A mathematician might say: 'We need\n"
-"to construct an element of §13, but we have a function §14\n"
-"so it suffices to construct an element of §15'. Or alternatively\n"
-"'we need to prove §16, but we have a proof §17 that §18\n"
-"so it suffices to prove §19'."
+#: Game/Levels/Intermediate/L05_Five.lean:8
+msgid "In this level you will prove the more complicated\n"
+"identity (5) in <https://en.wikipedia.org/wiki/Commutator#Identities_(group_theory)>, called\n"
+"the Hall-Witt identity."
 msgstr ""
 
-#: Game.Levels.Intro.L02_Two
+#. §0: `X`
+#. §1: `Set X`
+#. §2: `U`
+#. §3: `f`
+#. §4: `f ⁻¹' U`
+#: Game/Levels/Intermediate/L06_Six.lean:7
+msgid "In this problem you will look at proving that the composition of two continuous maps is\n"
+"continuous\n"
+"\n"
+"Some things you should know:\n"
+"- A subset of a space §0 is an element of the type §1 in Lean\n"
+"- The notation for the preimage of a set §2 along a map §3 is §4\n"
+"\n"
+"You will need to use the tactics intro, rewrite, and apply for this problem!\n"
+"And some new lemmas that are in the sidebar for you."
+msgstr ""
+
+#. §0: `constructor`
+#. §1: `use`
+#: Game/Levels/Intermediate/L03_Three.lean:7
+msgid "In this problem you will see how to prove a statement involving the existential\n"
+"quantifier and some inequalities. In the right sidebar you will find some useful\n"
+"tactics like §0 and §1, together with some new lemmas."
+msgstr ""
+
+#: Game/Levels/Intermediate.lean:9
+msgid "Intermediate"
+msgstr ""
+
+#: Game/Levels/Intro.lean:7
+msgid "Intro"
+msgstr ""
+
+#: Game/Levels/Intro/L02_Two.lean:47
 msgid "Multiplying by one on the left."
 msgstr ""
 
-#. §0: `h`
-#. §1: `X = Y`
-#. §2: `rewrite [h]`
-#. §3: `X`
-#. §4: `Y`
-#. §5: `rw`
-#. §6: `rewrite`
-#. §7: `rw [← h]`
-#. §8: `←`
-#. §9: `\\l`
-#. §10: `Y`
-#. §11: `X`
-#. §12: `rw [h] at h2`
-#. §13: `X`
-#. §14: `Y`
-#. §15: `h2`
-#. §16: `rw`
-#. §17: `h : A = B`
-#. §18: `A = B`
-#. §19: `A`
-#. §20: `rw [h]`
-#. §21: `B`
-#. §22: `h : A ↔ B`
-#. §23: `h`
-#. §24: `A = B`
-#. §25: `A ↔ B`
-#. §26: `h`
-#. §27: `rw`
-#. §28: `rw (P = Q)`
-#. §29: `P = Q`
-#. §30: `h : P = Q`
-#. §31: `rw [h]`
-#. §32: `h : A = B`
-#. §33: `B`
-#. §34: `A`
-#. §35: `rw [← h]`
-#. §36: `\\l`
-#. §37: ```
-#. Objects:
-#. A B C : Set X
-#. Assumptions:
-#. h : A = B ∪ C
-#. Goal:
-#.   A ∪ B = B ∪ C
-#. ```
-#. §38: `rw [h]`
-#. §39: ` ⊢ B ∪ C ∪ B = B ∪ C`
-#. §40: `rw`
-#. §41: ```
-#. Objects:
-#. A B C D : Set X
-#. Assumptions:
-#. h1 : A = B ∩ C
-#. h2 : B ∪ A = D
-#. Goal:
-#.   D = B
-#. ```
-#. §42: `rw [h1] at h2`
-#. §43: `h2`
-#. §44: `h2 : B ∪ B ∩ C = D`
-#: Game.Levels.Intro.L01_First
-msgid "## Summary\n"
-"\n"
-"If §0 is a proof of §1, then §2 will change\n"
-"all §3s in the goal to §4s.\n"
-"\n"
-"As this is such a common proof step we also have a short name, §5 instead of §6 for this\n"
-"step, to save us from too much typing.\n"
-"\n"
-"Variants: §7 (type §8 using §9 for left) changes\n"
-"§10 to §11 and\n"
-"§12 changes §13 to §14 in hypothesis §15 instead\n"
-"of the goal.\n"
-"\n"
-"## Details\n"
-"\n"
-"The §16 tactic is a way to do 'substituting in'.\n"
-"\n"
-"If §17 is in your local context (i.e., a proof of §18)\n"
-"and if your goal contains one or more §19s, then §20\n"
-"will change them all to §21's. This will also work if you have a proof of an if-and-only-if statement §22.\n"
-"\n"
-"Important note: if §23 is not a proof of the form §24\n"
-"or §25 (for example if §26 is a function, an implication,\n"
-"or perhaps even a proposition itself rather than its proof),\n"
-"then §27 is not the tactic you want to use. For example,\n"
-"§28 is never correct: §29 is the true-false\n"
-"statement itself, not the proof.\n"
-"If §30 is its proof, then §31 will work.\n"
-"\n"
-"Pro tip 1: If §32 and you want to change\n"
-"§33s to §34s instead, try §35 (get the arrow with §36,\n"
-"note that this is a small letter L, not a number 1).\n"
-"\n"
-"### Example:\n"
-"If it looks like this in the bottom box:\n"
-"§37\n"
-"\n"
-"then\n"
-"\n"
-"§38\n"
-"\n"
-"will change the goal into §39.\n"
-"\n"
-"### Example:\n"
-"You can use §40 to change a hypothesis as well.\n"
-"For example, if your local context looks like this:\n"
-"§41\n"
-"then §42 will turn §43 into §44 (remember operator precedence)."
+#: Game/Levels/Intermediate/L02_Two.lean:73
+msgid "Multiplying two continuous functions is continuous."
 msgstr ""
 
-#: Game.Levels.Intermediate.L06_Six
+#. §0: `rfl`
+#. §1: `P ↔ P`
+#: Game/Levels/Intro/L03_Three.lean:42
+msgid "Now use §0. This tactic also works for proving goals of the form §1."
+msgstr ""
+
+#: Game/Levels/Intermediate.lean:11
+msgid "Ready for the next World?"
+msgstr ""
+
+#. §0: `(p ↔ p) ↔ True`
+#. §1: `=`
+#. §2: `↔`
+#: Game/Levels/Intro/L03_Three.lean:53
+#: Game/Levels/Intro/L03_Three.lean:57
+msgid "Says that §0. Here the symbol §1\n"
+"  means the same as §2."
+msgstr ""
+
+#. §0: `rewrite`
+#. §1: `P : Prop`
+#. §2: `n : ℕ`
+#. §3: ``` lemma or_comm : ∀ (P Q : Prop), P ∨ Q ↔ Q ∨ P ```
+#. §4: `⊢ x = 2 ∨ y = 1`
+#. §5: `rewrite [or_comm]`
+#. §6: `⊢ y = 1 ∨ x = 2`
+#. §7: `not_not`
+#. §8: `{a : Prop}`
+#. §9: `a`
+#. §10: `not_not`
+#. §11: `rewrite [not_not a]`
+#. §12: `rewrite [not_not]`
+#. §13: `a`
+#: Game/Levels/Intro/L03_Three.lean:9
+msgid "So far we've worked with numbers in Lean and seen how we can substitute equalities\n"
+"of natural numbers using §0.\n"
+"In Lean, we don't just work with objects like numbers, but we can also manipulate and prove things\n"
+"that are far more abstract and deal with propositions themselves as objects we want to prove things about.\n"
+"\n"
+"In Lean, these are called *propositions* and denoted §1, exactly the same as how we had §2\n"
+"before.\n"
+"A proposition itself is a statement we might be trying to prove or disprove, but we can use the\n"
+"same tool we used so far, rewriting, to manipulate them.\n"
+"When dealing with concrete objects like numbers, we substitute equal numbers when proving.\n"
+"For propositions, we can substitute equivalent propositions, where propositions are equivalent\n"
+"if they are related by an 'if and only if'. For instance, one simple fact is that\n"
+"\n"
+"§3\n"
+"\n"
+"So if we wanted to show §4 we could §5 to change the goal to\n"
+"§6, which might then match one of our hypotheses better.\n"
+"\n"
+"Check out the right sidebar for some new lemmas that you can use to prove the statement below.\n"
+"If you click on the §7 lemma in the right sidebar, you will notice the curly (instead of round) brackets used in §8.\n"
+"This signals that §9 is a so-called implicit argument to §10, meaning that syntax like §11 is not correct,\n"
+"and instead §12 should be used (where the argument §13 is then inferred automatically)."
+msgstr ""
+
+#. §0: `apply Continuous.fun_add`
+#. §1: `apply Continuous.fun_add`
+#: Game/Levels/Intermediate/L02_Two.lean:36
+msgid "Start with §0, you will notice\n"
+"that the goal has split into two goals. Try §1 again and\n"
+"see what happens. "
+msgstr ""
+
+#: Game.lean:44
+msgid "The CAP Game, was created as material for the course computer assisted proofs at the Vrije Universiteit Amsterdam.\n"
+"The original version can be found here https://alexjbest.github.io/CAP-game/.\n"
+"Based on templates from Imperial College London and Universitat Autònoma de Barcelona.\n"
+"This version is adapted to Lean 4 using the Lean4 Game Engine."
+msgstr ""
+
+#: Game/Levels/Intro/L03_Three.lean:61
+msgid "The Double Negation Theorem."
+msgstr ""
+
+#: Game/Levels/Intro/L01_First.lean:118
+msgid "The commutativity of addition."
+msgstr ""
+
+#: Game/Levels/Intermediate/L05_Five.lean:19
+msgid "The group operation is associative."
+msgstr ""
+
+#: Game/Levels/Intermediate/L02_Two.lean:82
+msgid "The identity function is continuous"
+msgstr ""
+
+#: Game/Levels/Intermediate/L02_Two.lean:76
+msgid "The power of a continuous function is continuous."
+msgstr ""
+
+#: Game/Levels/Intermediate/L06_Six.lean:33
 msgid "The preimage of a set along the composition of maps."
 msgstr ""
 
-#: Game
-msgid "You should use this game as a template for your own game and add your own levels."
+#: Game/Levels/Intermediate/L06_Six.lean:30
+msgid "The statement echoing the definition of a continuous map."
+msgstr ""
+
+#: Game/Levels/Intermediate/L04_Four.lean:99
+msgid "The statement echoing the definition of commutator."
+msgstr ""
+
+#: Game/Levels/Intermediate/L04_Four.lean:102
+msgid "The statement echoing the definition of conjugate."
+msgstr ""
+
+#. §0: `⊢ A = A`
+#: Game/Levels/Intro/L01_First.lean:138
+msgid "This tactic proves goals of the form §0"
+msgstr ""
+
+#. §0: `intro h1`
+#: Game/Levels/Intermediate/L01_First.lean:14
+msgid "Try something like §0 and go from there."
+msgstr ""
+
+#. §0: `rewrite [add_zero x] at hx`
+#. §1: `rewrite`
+#. §2: `add_zero`
+#. §3: `x`
+#. §4: `x`
+#. §5: `rewrite [add_zero] at hx`
+#: Game/Levels/Intro/L02_Two.lean:55
+msgid "Type §0 as a first step of the proof.\n"
+"In fact, in this situation the §1 tactic can infer that the argument of §2 should be §3,\n"
+"so one could leave out the argument §4, i.e. simply write §5."
+msgstr ""
+
+#. §0: `rfl`
+#: Game/Levels/Intro/L03_Three.lean:45
+msgid "Undo the last move and try §0. "
 msgstr ""
 
 #. §0: `rewrite`
@@ -823,7 +871,7 @@ msgstr ""
 #. §5: `h2 : m = 7`
 #. §6: ``` lemma add_zero : ∀ x, x + 0 = x ```
 #. §7: ``` lemma one_mul : ∀ x, 1 * x = x ```
-#: Game.Levels.Intro.L02_Two
+#: Game/Levels/Intro/L02_Two.lean:14
 msgid "We can state lemmas assuming hypotheses with similar notation as we made a lemma\n"
 "dependent on natural numbers before.\n"
 "\n"
@@ -844,50 +892,18 @@ msgid "We can state lemmas assuming hypotheses with similar notation as we made 
 "§7"
 msgstr ""
 
-#: Game.Levels.Intermediate.L05_Five
-msgid "In this level you will prove the more complicated\n"
-"identity (5) in <https://en.wikipedia.org/wiki/Commutator#Identities_(group_theory)>, called\n"
-"the Hall-Witt identity."
-msgstr ""
-
-#. §0: `apply`
-#. §1: $x ^ 3 + 7$
-#. §2: $x$
-#. §3: `fun`
-#. §4: `fun`
-#. §5: `fun x => x^3 + 7`
-#. §6: `x`
-#. §7: `x^3 + 7`
-#. §8: `Continuous.add`
-#. §9: `continuous_const`
-#: Game.Levels.Intermediate.L02_Two
-msgid "## Using apply\n"
-"In this problem, you will show that a specific polynomial is continuous. You can do this using\n"
-"the basic facts in the right sidebar: that adding continuous functions is continuous,\n"
-"likewise multiplying continuous functions remains continuous, constant functions are continuous,\n"
-"and the identity function is continuous. The way these lemmas are stated is very general, they work\n"
-"for any continuous functions on arbitrary topological spaces, but by using §0 we can let Lean\n"
-"work out the details automatically.\n"
-"\n"
-"But, how do we talk about the functions themselves?\n"
-"The basic method to speak about an unnamed function in Lean makes use of lambda expressions.\n"
-"In mathematics we might just write §1 to describe a polynomial function, leaving it\n"
-"implicit that §2 is the variable.\n"
-"In Lean, we use the keyword §3 to describe a function by placing the name of the variable\n"
-"after §4.\n"
-"So §5 defines the function that takes input §6 and outputs §7 in Lean.\n"
-"\n"
-"Watch out! Some of these lemmas have names with a dot and starting with a capital letter\n"
-"like §8 (these ones prove continuity of a combination of functions)\n"
-"and some have an underscore and start with a lowercase letter like §9\n"
-"(these ones state that some specific function is continuous)."
-msgstr ""
-
 #. §0: `Start`
-#: Game.Levels.Intro
+#: Game/Levels/Intro.lean:9
 msgid "Welcome to Lean! In this Introduction World you will learn some of the basics.\n"
 "We strongly encourage you to carefully read the explanations in this panel.\n"
 "Click §0 to begin."
+msgstr ""
+
+#. §0: `∧`
+#. §1: `constructor`
+#: Game/Levels/Intermediate/L03_Three.lean:20
+msgid "When given a goal that is an §0 (and) of two propositions, the §1 tactic\n"
+"will produce two goals, one for each side, that can be solved individually."
 msgstr ""
 
 #. §0: `∃`
@@ -899,7 +915,7 @@ msgstr ""
 #. §4: `use 0`
 #. §5: `0 + 1 = 1`
 #. §6: `zero_add`
-#: Game.Levels.Intermediate.L03_Three
+#: Game/Levels/Intermediate/L03_Three.lean:25
 msgid "When the goal is to prove an existential §0, we can\n"
 "supply the witness (an example that has the desired property)\n"
 "using the tactic §1.\n"
@@ -913,33 +929,14 @@ msgid "When the goal is to prove an existential §0, we can\n"
 "which is provable with §6."
 msgstr ""
 
-#. §0: `rewrite [add_zero x] at hx`
-#. §1: `rewrite`
-#. §2: `add_zero`
-#. §3: `x`
-#. §4: `x`
-#. §5: `rewrite [add_zero] at hx`
-#: Game.Levels.Intro.L02_Two
-msgid "Type §0 as a first step of the proof.\n"
-"In fact, in this situation the §1 tactic can infer that the argument of §2 should be §3,\n"
-"so one could leave out the argument §4, i.e. simply write §5."
+#: Game.lean:54
+msgid "You should use this game as a template for your own game and add your own levels."
 msgstr ""
 
-#. §0: `∧`
-#. §1: `constructor`
-#: Game.Levels.Intermediate.L03_Three
-msgid "When given a goal that is an §0 (and) of two propositions, the §1 tactic\n"
-"will produce two goals, one for each side, that can be solved individually."
+#: Game/Levels/Intro/L04_Four.lean:59
+msgid "∧ is associative"
 msgstr ""
 
-#: Game.Levels.Intermediate.L03_Three
-msgid "A natural number is smaller than its successor."
-msgstr ""
-
-#: Game.Levels.Intermediate.L04_Four
-msgid "Cancelling inverses on the right."
-msgstr ""
-
-#: Game.Levels.Intermediate.L06_Six
-msgid "The statement echoing the definition of a continuous map."
+#: Game/Levels/Intro/L04_Four.lean:56
+msgid "∧ is commutative"
 msgstr ""
